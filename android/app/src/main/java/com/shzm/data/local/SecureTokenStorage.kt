@@ -92,13 +92,11 @@ class SecureTokenStorage(context: Context) {
     }
 
     fun getServerBaseUrl(): String {
-        return prefs.getString(KEY_SERVER_URL, DEFAULT_BASE_URL) ?: DEFAULT_BASE_URL
+        return DEFAULT_BASE_URL
     }
 
     fun saveServerBaseUrl(url: String) {
-        val normalized = if (url.endsWith("/")) url else "$url/"
-        prefs.edit().putString(KEY_SERVER_URL, normalized).apply()
-        _serverUrlFlow.value = normalized
+        // Locked to production DEFAULT_BASE_URL
     }
 
     companion object {
