@@ -1,0 +1,89 @@
+# =============================================================================
+# Root & General OS Files
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+hs_err_pid*
+replay_pid*
+
+# =============================================================================
+# Secrets, Keystores & Environment Config
+# =============================================================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# =============================================================================
+# Audio & Binary Media (Do not push massive audio files to Git)
+# =============================================================================
+*.flac
+*.m4a
+*.wav
+*.mp3
+*.ogg
+*.aac
+*.wma
+backend/storage/*
+!backend/storage/.gitkeep
+backend/test_audio/*
+!backend/test_audio/.gitkeep
+
+# =============================================================================
+# Backend (Java / Maven / Spring Boot)
+# =============================================================================
+**/target/
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# =============================================================================
+# Android (Gradle / Kotlin / Android Studio)
+# =============================================================================
+**/.gradle/
+android/.gradle/
+**/build/
+android/build/
+android/app/build/
+android/local.properties
+android/Captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+output-metadata.json
+
+# =============================================================================
+# IDE & Editor Configurations
+# =============================================================================
+**/.idea/
+*.iml
+**/.vscode/
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+bin/
+out/
