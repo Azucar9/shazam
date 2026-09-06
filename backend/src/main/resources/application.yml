@@ -87,6 +87,7 @@ shzm:
     stale-lock-threshold-minutes: 10
     max-attempts: 5
     batch-insert-size: 500
+    delete-audio-after-completion: ${DELETE_AUDIO_AFTER_INGESTION:false}
   recognition:
     executor:
       core-pool-size: 8

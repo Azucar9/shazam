@@ -43,6 +43,9 @@ public class IngestionWorker {
     @Value("${shzm.ingestion.stale-lock-threshold-minutes:10}")
     private int staleLockThresholdMinutes;
 
+    @Value("${shzm.ingestion.delete-audio-after-completion:false}")
+    private boolean deleteAudioAfterCompletion;
+
     public IngestionWorker(IngestionJobRepository jobRepository,
                            SongRepository songRepository,
                            FingerprintRepository fingerprintRepository,
@@ -116,7 +119,20 @@ public class IngestionWorker {
         fingerprintRepository.batchInsert(records);
 
         // Mark song READY
-        songRepository.save(song.withStatusAndCount(FingerprintStatus.READY, records.size(), durationMs));
+        Song readySong = song.withStatusAndCount(FingerprintStatus.READY, records.size(), durationMs);
+
+        // Clean up audio file from storage if configured to save local disk space
+        if (deleteAudioAfterCompletion && readySong.audioStorageKey() != null) {
+            try {
+                storageService.delete(readySong.audioStorageKey());
+                readySong = readySong.withAudioStorageKey(null);
+                log.info("[{}] Auto-deleted audio file '{}' after successful ingestion", workerId, song.audioStorageKey());
+            } catch (Exception ex) {
+                log.warn("[{}] Failed to delete audio file after ingestion: {}", workerId, ex.getMessage());
+            }
+        }
+
+        songRepository.save(readySong);
 
         // Mark job COMPLETED
         jobRepository.save(job.withCompleted());

@@ -49,4 +49,19 @@ public record Song(
                 Instant.now()
         );
     }
+
+    public Song withAudioStorageKey(String audioStorageKey) {
+        return new Song(
+                this.id,
+                this.publicId,
+                this.title,
+                this.albumId,
+                this.durationMs,
+                audioStorageKey,
+                this.fingerprintStatus,
+                this.fingerprintCount,
+                this.createdAt,
+                Instant.now()
+        );
+    }
 }

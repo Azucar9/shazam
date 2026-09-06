@@ -24,4 +24,7 @@ public interface SongRepository extends CrudRepository<Song, Long> {
 
     @Query("SELECT COUNT(*) FROM songs")
     long countAll();
+
+    @Query("SELECT * FROM songs WHERE audio_storage_key IS NOT NULL AND fingerprint_status = 'READY'")
+    List<Song> findAllWithStoredAudioReady();
 }
