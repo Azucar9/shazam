@@ -102,7 +102,7 @@ class SecureTokenStorage(context: Context) {
     }
 
     companion object {
-        const val DEFAULT_BASE_URL = "http://10.0.2.2:8080/"
+        const val DEFAULT_BASE_URL = "https://shzm-api.heybram.com/"
         private const val KEY_ACCESS_TOKEN = "access_token"
         private const val KEY_REFRESH_TOKEN = "refresh_token"
         private const val KEY_USER_ID = "user_id"

@@ -49,7 +49,7 @@ fun SettingsScreen(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Specify the Spring Boot backend URL. On an Android emulator, use 10.0.2.2:8080 to connect to localhost.",
+                text = "Default backend is https://shzm-api.heybram.com/. You can also customize this for local testing or custom environments.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
